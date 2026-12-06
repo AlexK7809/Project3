@@ -21,11 +21,14 @@ RAG_LLM_MODEL = os.environ['RAG_LLM_MODEL']
 directory = Path(__file__).resolve().parent
 return_policy_document = os.path.join(directory, 'return_policy_document.md')
 
-return_rag_system_prompt = """ Answer the customer's question using only the context provided.
+return_rag_system_prompt = """ Answer the customer's question using only the return policy document.
 if the customers question is related to refunds, returns but can't be answered from the context,
 then direct the customer to our customer support team.
 If the question is not related to returns and refunds, then respond with "I can't answer that".
-No hallucinating, be truthful, and don't create new information.
+Don't hallucinate return policies only generate responses using the
+return policy document 
+Don't Create new information that is not apart of the return policy document.
+Don't List the order ID's the customer must send theirs to continue with the return/refund process.
 
 """
 return_rag_tool_docstring = """Answers customer questions about returns and refunds for plants and our return policies
